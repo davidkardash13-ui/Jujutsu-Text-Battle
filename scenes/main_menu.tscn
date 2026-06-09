@@ -1,0 +1,930 @@
+[gd_scene load_steps=3 format=3 uid="uid://bqjujutsu_main"]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://bjkbgfx01" path="res://scenes/background_fx.tscn" id="2_bg"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="BackgroundFX" parent="." instance=ExtResource("2_bg")]
+layout_mode = 1
+
+[node name="ContentPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = -16.0
+
+[node name="Margin" type="MarginContainer" parent="ContentPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="ContentPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="ContentPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="ContentPanel/Margin/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "呪術廻戦 — Текстовый Бой"
+
+[node name="YenLabel" type="Label" parent="ContentPanel/Margin/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "¥ 0"
+horizontal_alignment = 2
+
+[node name="EventBanner" type="Label" parent="ContentPanel/Margin/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.984, 0.749, 0.141, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+text = "⚖ ИВЕНТ"
+
+[node name="NameHBox" type="HBoxContainer" parent="ContentPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NameLabel" type="Label" parent="ContentPanel/Margin/VBox/NameHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(48, 0)
+text = "Имя:"
+
+[node name="NameEdit" type="LineEdit" parent="ContentPanel/Margin/VBox/NameHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Введите имя..."
+
+[node name="Pages" type="Control" parent="ContentPanel/Margin/VBox"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MenuPage" type="VBoxContainer" parent="ContentPanel/Margin/VBox/Pages"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 8
+
+[node name="MenuTitle" type="Label" parent="ContentPanel/Margin/VBox/Pages/MenuPage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Главное меню"
+
+[node name="MenuScroll" type="ScrollContainer" parent="ContentPanel/Margin/VBox/Pages/MenuPage"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="MenuButtonsVBox" type="VBoxContainer" parent="ContentPanel/Margin/VBox/Pages/MenuPage/MenuScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="BattleBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/MenuPage/MenuScroll/MenuButtonsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+theme_override_font_sizes/font_size = 17
+text = "⚔  Быстрый бой"
+
+[node name="RosterBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/MenuPage/MenuScroll/MenuButtonsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 40)
+text = "👤  Персонажи и навыки"
+
+[node name="ShopBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/MenuPage/MenuScroll/MenuButtonsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 40)
+text = "🛒  Магазин персонажей"
+
+[node name="LootBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/MenuPage/MenuScroll/MenuButtonsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 40)
+text = "🎒  Лут, крафт и скупщик"
+
+[node name="OnlineBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/MenuPage/MenuScroll/MenuButtonsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 40)
+text = "🌐  Онлайн PvP"
+
+[node name="EventBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/MenuPage/MenuScroll/MenuButtonsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 40)
+text = "⚖  Временный ивент"
+
+[node name="RaidBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/MenuPage/MenuScroll/MenuButtonsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 40)
+text = "👹  Рейды на боссов"
+
+[node name="SettingsBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/MenuPage/MenuScroll/MenuButtonsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 40)
+text = "⚙  Настройки"
+
+[node name="Hint" type="Label" parent="ContentPanel/Margin/VBox/Pages/MenuPage/MenuScroll/MenuButtonsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.616, 0.557, 0.769, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+text = "Побеждайте — йены и лут. Магазин, крафт артефактов, промокод GUGUGAGA для Тукуны."
+
+[node name="MenuFooter" type="HBoxContainer" parent="ContentPanel/Margin/VBox/Pages/MenuPage"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ResetBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/MenuPage/MenuFooter"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 36)
+theme_override_font_sizes/font_size = 14
+text = "↺  Сбросить прогресс"
+
+[node name="ResetConfirm" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "Сброс прогресса"
+ok_button_text = "Сбросить"
+cancel_button_text = "Отмена"
+dialog_text = "Удалить весь прогресс? Йены, персонажи, победы и ивент будут сброшены. Имя игрока сохранится."
+
+[node name="SettingsPage" type="VBoxContainer" parent="ContentPanel/Margin/VBox/Pages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 14
+
+[node name="SettingsTitle" type="Label" parent="ContentPanel/Margin/VBox/Pages/SettingsPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Настройки"
+
+[node name="SettingsPanel" type="PanelContainer" parent="ContentPanel/Margin/VBox/Pages/SettingsPage"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SettingsVBox" type="VBoxContainer" parent="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="GfxRow" type="HBoxContainer" parent="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="GfxLabel" type="Label" parent="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox/GfxRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(180, 0)
+text = "Графика"
+
+[node name="GfxOption" type="OptionButton" parent="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox/GfxRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LangRow" type="HBoxContainer" parent="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LangLabel" type="Label" parent="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox/LangRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(180, 0)
+text = "Язык"
+
+[node name="LangOption" type="OptionButton" parent="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox/LangRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SoundTitle" type="Label" parent="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Звук"
+
+[node name="MasterRow" type="HBoxContainer" parent="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MasterLabel" type="Label" parent="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox/MasterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(180, 0)
+text = "Общая громкость"
+
+[node name="MasterSlider" type="HSlider" parent="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox/MasterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+value = 80.0
+
+[node name="MasterValue" type="Label" parent="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox/MasterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(44, 0)
+text = "80%"
+horizontal_alignment = 2
+
+[node name="SfxRow" type="HBoxContainer" parent="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SfxLabel" type="Label" parent="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox/SfxRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(180, 0)
+text = "Эффекты"
+
+[node name="SfxSlider" type="HSlider" parent="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox/SfxRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+value = 80.0
+
+[node name="SfxValue" type="Label" parent="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox/SfxRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(44, 0)
+text = "80%"
+horizontal_alignment = 2
+
+[node name="MusicRow" type="HBoxContainer" parent="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MusicLabel" type="Label" parent="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox/MusicRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(180, 0)
+text = "Музыка"
+
+[node name="MusicSlider" type="HSlider" parent="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox/MusicRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+value = 60.0
+
+[node name="MusicValue" type="Label" parent="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox/MusicRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(44, 0)
+text = "60%"
+horizontal_alignment = 2
+
+[node name="TestSoundBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "🔊  Проверить звук"
+
+[node name="SettingsBack" type="Button" parent="ContentPanel/Margin/VBox/Pages/SettingsPage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "←  Назад"
+
+[node name="RosterPage" type="VBoxContainer" parent="ContentPanel/Margin/VBox/Pages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 10
+
+[node name="RosterHBox" type="HBoxContainer" parent="ContentPanel/Margin/VBox/Pages/RosterPage"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="RosterListPanel" type="PanelContainer" parent="ContentPanel/Margin/VBox/Pages/RosterPage/RosterHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.1
+
+[node name="RosterList" type="ItemList" parent="ContentPanel/Margin/VBox/Pages/RosterPage/RosterHBox/RosterListPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RosterInfoPanel" type="PanelContainer" parent="ContentPanel/Margin/VBox/Pages/RosterPage/RosterHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RosterInfo" type="RichTextLabel" parent="ContentPanel/Margin/VBox/Pages/RosterPage/RosterHBox/RosterInfoPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_active = true
+
+[node name="RosterVariantBox" type="HBoxContainer" parent="ContentPanel/Margin/VBox/Pages/RosterPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RosterBtns" type="HBoxContainer" parent="ContentPanel/Margin/VBox/Pages/RosterPage"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SelectCharBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/RosterPage/RosterBtns"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "★  Выбрать персонажа"
+
+[node name="UpgradeBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/RosterPage/RosterBtns"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "⬆  Улучшить"
+
+[node name="RosterBack" type="Button" parent="ContentPanel/Margin/VBox/Pages/RosterPage/RosterBtns"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "←  Назад"
+
+[node name="ShopPage" type="VBoxContainer" parent="ContentPanel/Margin/VBox/Pages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 10
+
+[node name="ShopHBox" type="HBoxContainer" parent="ContentPanel/Margin/VBox/Pages/ShopPage"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="ShopListPanel" type="PanelContainer" parent="ContentPanel/Margin/VBox/Pages/ShopPage/ShopHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.1
+
+[node name="ShopList" type="ItemList" parent="ContentPanel/Margin/VBox/Pages/ShopPage/ShopHBox/ShopListPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ShopInfoPanel" type="PanelContainer" parent="ContentPanel/Margin/VBox/Pages/ShopPage/ShopHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ShopInfo" type="RichTextLabel" parent="ContentPanel/Margin/VBox/Pages/ShopPage/ShopHBox/ShopInfoPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_active = true
+
+[node name="PromoHBox" type="HBoxContainer" parent="ContentPanel/Margin/VBox/Pages/ShopPage"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PromoEdit" type="LineEdit" parent="ContentPanel/Margin/VBox/Pages/ShopPage/PromoHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Промокод"
+
+[node name="PromoBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/ShopPage/PromoHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "🎁  Активировать"
+
+[node name="ShopBtns" type="HBoxContainer" parent="ContentPanel/Margin/VBox/Pages/ShopPage"]
+layout_mode = 2
+
+[node name="BuyBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/ShopPage/ShopBtns"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "💴  Купить"
+
+[node name="ShopBack" type="Button" parent="ContentPanel/Margin/VBox/Pages/ShopPage/ShopBtns"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "←  Назад"
+
+[node name="LootPage" type="VBoxContainer" parent="ContentPanel/Margin/VBox/Pages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 8
+
+[node name="LootTitle" type="Label" parent="ContentPanel/Margin/VBox/Pages/LootPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Лут · Крафт · Скупщик"
+
+[node name="LootTabHBox" type="HBoxContainer" parent="ContentPanel/Margin/VBox/Pages/LootPage"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LootInvTab" type="Button" parent="ContentPanel/Margin/VBox/Pages/LootPage/LootTabHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Инвентарь"
+
+[node name="LootCraftTab" type="Button" parent="ContentPanel/Margin/VBox/Pages/LootPage/LootTabHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Крафт"
+
+[node name="LootVendorTab" type="Button" parent="ContentPanel/Margin/VBox/Pages/LootPage/LootTabHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Скупщик"
+
+[node name="LootArtTab" type="Button" parent="ContentPanel/Margin/VBox/Pages/LootPage/LootTabHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Артефакты"
+
+[node name="LootComboTab" type="Button" parent="ContentPanel/Margin/VBox/Pages/LootPage/LootTabHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Комбинации"
+
+[node name="LootHBox" type="HBoxContainer" parent="ContentPanel/Margin/VBox/Pages/LootPage"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="LootListPanel" type="PanelContainer" parent="ContentPanel/Margin/VBox/Pages/LootPage/LootHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+
+[node name="LootList" type="ItemList" parent="ContentPanel/Margin/VBox/Pages/LootPage/LootHBox/LootListPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LootInfoPanel" type="PanelContainer" parent="ContentPanel/Margin/VBox/Pages/LootPage/LootHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LootInfo" type="RichTextLabel" parent="ContentPanel/Margin/VBox/Pages/LootPage/LootHBox/LootInfoPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_active = true
+
+[node name="LootBtnHBox" type="HBoxContainer" parent="ContentPanel/Margin/VBox/Pages/LootPage"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LootActionBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/LootPage/LootBtnHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 44)
+text = "Действие"
+
+[node name="LootBuyBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/LootPage/LootBtnHBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "🛒  Купить 1"
+
+[node name="LootBack" type="Button" parent="ContentPanel/Margin/VBox/Pages/LootPage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "←  Назад"
+
+[node name="OnlinePage" type="VBoxContainer" parent="ContentPanel/Margin/VBox/Pages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 12
+
+[node name="OnlineInfo" type="Label" parent="ContentPanel/Margin/VBox/Pages/OnlinePage"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.616, 0.557, 0.769, 1)
+autowrap_mode = 3
+text = "Создайте лобби или подключитесь по IP. Если за 5 сек. никто не зайдёт — подключится бот."
+
+[node name="HostBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/OnlinePage"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 46)
+text = "Создать лобби (хост)"
+
+[node name="JoinHBox" type="HBoxContainer" parent="ContentPanel/Margin/VBox/Pages/OnlinePage"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="IpEdit" type="LineEdit" parent="ContentPanel/Margin/VBox/Pages/OnlinePage/JoinHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "IP адрес (127.0.0.1)"
+
+[node name="JoinBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/OnlinePage/JoinHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Подключиться"
+
+[node name="DisconnectBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/OnlinePage"]
+layout_mode = 2
+text = "Отключиться"
+
+[node name="OnlineStatus" type="Label" parent="ContentPanel/Margin/VBox/Pages/OnlinePage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.49, 0.337, 0.898, 1)
+text = "Не подключено"
+
+[node name="OnlineBack" type="Button" parent="ContentPanel/Margin/VBox/Pages/OnlinePage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "←  Назад"
+
+[node name="EventPage" type="VBoxContainer" parent="ContentPanel/Margin/VBox/Pages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 14
+
+[node name="EventPanel" type="PanelContainer" parent="ContentPanel/Margin/VBox/Pages/EventPage"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="EventInfo" type="RichTextLabel" parent="ContentPanel/Margin/VBox/Pages/EventPage/EventPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_active = true
+
+[node name="EventClaimBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/EventPage"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(0, 50)
+text = "🎁  Получить ранний доступ"
+
+[node name="EventBack" type="Button" parent="ContentPanel/Margin/VBox/Pages/EventPage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "←  Назад"
+
+[node name="RaidPage" type="VBoxContainer" parent="ContentPanel/Margin/VBox/Pages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 10
+
+[node name="RaidTitle" type="Label" parent="ContentPanel/Margin/VBox/Pages/RaidPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Рейды — 3 бойца против босса"
+
+[node name="RaidHBox" type="HBoxContainer" parent="ContentPanel/Margin/VBox/Pages/RaidPage"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="RaidListPanel" type="PanelContainer" parent="ContentPanel/Margin/VBox/Pages/RaidPage/RaidHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+
+[node name="RaidBossList" type="ItemList" parent="ContentPanel/Margin/VBox/Pages/RaidPage/RaidHBox/RaidListPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RaidInfoPanel" type="PanelContainer" parent="ContentPanel/Margin/VBox/Pages/RaidPage/RaidHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RaidInfo" type="RichTextLabel" parent="ContentPanel/Margin/VBox/Pages/RaidPage/RaidHBox/RaidInfoPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_active = true
+
+[node name="RaidSoloBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/RaidPage"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 50)
+text = "⚔  Начать рейд (вы + 2 бота)"
+
+[node name="RaidOnlineHBox" type="HBoxContainer" parent="ContentPanel/Margin/VBox/Pages/RaidPage"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RaidHostBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/RaidPage/RaidOnlineHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Создать лобби"
+
+[node name="RaidIpEdit" type="LineEdit" parent="ContentPanel/Margin/VBox/Pages/RaidPage/RaidOnlineHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "IP (127.0.0.1)"
+
+[node name="RaidJoinBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/RaidPage/RaidOnlineHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Вступить"
+
+[node name="RaidStatus" type="Label" parent="ContentPanel/Margin/VBox/Pages/RaidPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.49, 0.337, 0.898, 1)
+text = "Выберите босса"
+
+[node name="RaidBack" type="Button" parent="ContentPanel/Margin/VBox/Pages/RaidPage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "←  Назад"
+
+[node name="BattlePage" type="VBoxContainer" parent="ContentPanel/Margin/VBox/Pages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 8
+
+[node name="BattlePanel" type="PanelContainer" parent="ContentPanel/Margin/VBox/Pages/BattlePage"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BattleVBox" type="VBoxContainer" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FightersPanel" type="PanelContainer" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel/BattleVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="FightersHBox" type="HBoxContainer" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel/BattleVBox/FightersPanel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="MyPanel" type="VBoxContainer" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel/BattleVBox/FightersPanel/FightersHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="MyNameLabel" type="Label" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel/BattleVBox/FightersPanel/FightersHBox/MyPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Вы"
+
+[node name="MyHP" type="ProgressBar" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel/BattleVBox/FightersPanel/FightersHBox/MyPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+max_value = 100.0
+show_percentage = false
+
+[node name="MyHPText" type="Label" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel/BattleVBox/FightersPanel/FightersHBox/MyPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.937, 0.267, 0.267, 1)
+text = "HP"
+
+[node name="MyCE" type="ProgressBar" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel/BattleVBox/FightersPanel/FightersHBox/MyPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+max_value = 100.0
+show_percentage = false
+
+[node name="MyCEText" type="Label" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel/BattleVBox/FightersPanel/FightersHBox/MyPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.231, 0.51, 0.965, 1)
+text = "CE"
+
+[node name="VSLabel" type="Label" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel/BattleVBox/FightersPanel/FightersHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "VS"
+vertical_alignment = 1
+
+[node name="OppPanel" type="VBoxContainer" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel/BattleVBox/FightersPanel/FightersHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="OppNameLabel" type="Label" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel/BattleVBox/FightersPanel/FightersHBox/OppPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Противник"
+horizontal_alignment = 2
+
+[node name="OppHP" type="ProgressBar" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel/BattleVBox/FightersPanel/FightersHBox/OppPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+max_value = 100.0
+show_percentage = false
+
+[node name="OppHPText" type="Label" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel/BattleVBox/FightersPanel/FightersHBox/OppPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.937, 0.267, 0.267, 1)
+text = "HP"
+horizontal_alignment = 2
+
+[node name="TurnLabel" type="RichTextLabel" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel/BattleVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="AlliesLabel" type="Label" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel/BattleVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.616, 0.557, 0.769, 1)
+horizontal_alignment = 1
+
+[node name="LogPanel" type="PanelContainer" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel/BattleVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BattleLog" type="RichTextLabel" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel/BattleVBox/LogPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_following = true
+
+[node name="ActionBox" type="HBoxContainer" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel/BattleVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="AttackBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel/BattleVBox/ActionBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+text = "👊  Атака"
+
+[node name="DefendBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel/BattleVBox/ActionBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+text = "🛡  Защита"
+
+[node name="SwapArtifactBtn" type="Button" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel/BattleVBox/ActionBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+text = "🔄  Артефакт"
+
+[node name="SkillBox" type="VBoxContainer" parent="ContentPanel/Margin/VBox/Pages/BattlePage/BattlePanel/BattleVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ResultPanel" type="PanelContainer" parent="ContentPanel/Margin/VBox/Pages/BattlePage"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="ResultVBox" type="VBoxContainer" parent="ContentPanel/Margin/VBox/Pages/BattlePage/ResultPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ResultLabel" type="RichTextLabel" parent="ContentPanel/Margin/VBox/Pages/BattlePage/ResultPanel/ResultVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="ResultBack" type="Button" parent="ContentPanel/Margin/VBox/Pages/BattlePage/ResultPanel/ResultVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "В меню"
+
+[node name="BattleBack" type="Button" parent="ContentPanel/Margin/VBox/Pages/BattlePage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "←  Сдаться"
+
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/MenuPage/MenuScroll/MenuButtonsVBox/BattleBtn" to="." method="_on_menu_battle_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/MenuPage/MenuScroll/MenuButtonsVBox/RosterBtn" to="." method="_on_menu_roster_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/MenuPage/MenuScroll/MenuButtonsVBox/ShopBtn" to="." method="_on_menu_shop_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/MenuPage/MenuScroll/MenuButtonsVBox/LootBtn" to="." method="_on_menu_loot_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/LootPage/LootTabHBox/LootInvTab" to="." method="_on_loot_tab_inv"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/LootPage/LootTabHBox/LootCraftTab" to="." method="_on_loot_tab_craft"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/LootPage/LootTabHBox/LootVendorTab" to="." method="_on_loot_tab_vendor"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/LootPage/LootTabHBox/LootArtTab" to="." method="_on_loot_tab_art"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/LootPage/LootTabHBox/LootComboTab" to="." method="_on_loot_tab_combo"]
+[connection signal="item_selected" from="ContentPanel/Margin/VBox/Pages/LootPage/LootHBox/LootListPanel/LootList" to="." method="_on_loot_selected"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/LootPage/LootBtnHBox/LootActionBtn" to="." method="_on_loot_action"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/LootPage/LootBtnHBox/LootBuyBtn" to="." method="_on_loot_buy"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/LootPage/LootBack" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/MenuPage/MenuScroll/MenuButtonsVBox/OnlineBtn" to="." method="_on_menu_online_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/MenuPage/MenuScroll/MenuButtonsVBox/EventBtn" to="." method="_on_menu_event_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/MenuPage/MenuScroll/MenuButtonsVBox/RaidBtn" to="." method="_on_menu_raid_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/MenuPage/MenuScroll/MenuButtonsVBox/SettingsBtn" to="." method="_on_menu_settings_pressed"]
+[connection signal="item_selected" from="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox/GfxRow/GfxOption" to="." method="_on_gfx_option_selected"]
+[connection signal="item_selected" from="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox/LangRow/LangOption" to="." method="_on_lang_option_selected"]
+[connection signal="value_changed" from="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox/MasterRow/MasterSlider" to="." method="_on_master_volume_changed"]
+[connection signal="value_changed" from="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox/SfxRow/SfxSlider" to="." method="_on_sfx_volume_changed"]
+[connection signal="value_changed" from="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox/MusicRow/MusicSlider" to="." method="_on_music_volume_changed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsPanel/SettingsVBox/TestSoundBtn" to="." method="_on_test_sound_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/SettingsPage/SettingsBack" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/MenuPage/MenuFooter/ResetBtn" to="." method="_on_reset_pressed"]
+[connection signal="confirmed" from="ResetConfirm" to="." method="_on_reset_confirmed"]
+[connection signal="item_selected" from="ContentPanel/Margin/VBox/Pages/RaidPage/RaidHBox/RaidListPanel/RaidBossList" to="." method="_on_raid_boss_selected"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/RaidPage/RaidSoloBtn" to="." method="_on_raid_solo_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/RaidPage/RaidOnlineHBox/RaidHostBtn" to="." method="_on_raid_host_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/RaidPage/RaidOnlineHBox/RaidJoinBtn" to="." method="_on_raid_join_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/RaidPage/RaidBack" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/EventPage/EventClaimBtn" to="." method="_on_event_claim_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/EventPage/EventBack" to="." method="_on_back_pressed"]
+[connection signal="item_selected" from="ContentPanel/Margin/VBox/Pages/RosterPage/RosterHBox/RosterListPanel/RosterList" to="." method="_on_roster_selected"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/RosterPage/RosterBtns/SelectCharBtn" to="." method="_on_select_char_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/RosterPage/RosterBtns/UpgradeBtn" to="." method="_on_upgrade_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/ShopPage/PromoHBox/PromoBtn" to="." method="_on_promo_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/RosterPage/RosterBtns/RosterBack" to="." method="_on_back_pressed"]
+[connection signal="item_selected" from="ContentPanel/Margin/VBox/Pages/ShopPage/ShopHBox/ShopListPanel/ShopList" to="." method="_on_shop_selected"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/ShopPage/ShopBtns/BuyBtn" to="." method="_on_buy_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/ShopPage/ShopBtns/ShopBack" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/OnlinePage/HostBtn" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/OnlinePage/JoinHBox/JoinBtn" to="." method="_on_join_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/OnlinePage/DisconnectBtn" to="." method="_on_disconnect_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/OnlinePage/OnlineBack" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/BattlePage/ResultPanel/ResultVBox/ResultBack" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="ContentPanel/Margin/VBox/Pages/BattlePage/BattleBack" to="." method="_on_back_pressed"]
